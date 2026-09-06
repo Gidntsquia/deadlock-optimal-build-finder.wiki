@@ -4,9 +4,10 @@
 `src/generator/` is a deterministic, pure function of (hero assets, item catalog, aggregate analytics). It never reads per-player
 data; `npm run verify` greps the module for any panel account id and checks two runs give identical output.
 
-One build is produced per hero (`stats.ts` → `ARCHETYPES` holds the single **Recommended build**). Its
-stat multipliers are neutral (1.0) and it has no slot bias. The archetype table is kept so a second build
-can be added later.
+One build is produced per hero unless the analytics show two established ways to play it, in which case one
+build is produced per style, each scored from that style's own population of games (see [Build Styles](Build-Styles)).
+The scoring archetype (`stats.ts` → `ARCHETYPES`) has neutral stat multipliers (1.0) and no slot bias, so the
+builds differ only because their populations differ.
 
 All weights and limits live in one object, `PARAMS` in `stats.ts`. The current values were chosen by
 `scripts/tune.ts` to maximise the mean panel agreement across all 38 heroes (2026-09-06); see

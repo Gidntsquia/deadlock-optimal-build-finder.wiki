@@ -7,7 +7,7 @@ Everything is fetched by `npm run fetch-data` (`scripts/fetch-data.mjs`) into `p
 | `items.json` | `assets…/v2/items/by-type/upgrade` (all 251 upgrade items; `shopable`/`disabled` flags kept) | generator, UI |
 | `heroes.json` | `assets…/v2/heroes`, filtered to `player_selectable && !disabled && !in_development` (38 heroes) | generator, UI |
 | `abilities.json` | `assets…/v2/items/by-type/ability` for active heroes | generator, UI |
-| `analytics/<hero_id>.json` | `/v1/analytics/item-stats`, `ability-order-stats` (top 400 by matches), `item-permutation-stats` (pairs, top 600); fetched twice: all ranks, and under `top` with `min_average_badge=90` (Phantom+ lobbies) | **generator only** |
+| `analytics/<hero_id>.json` | `/v1/analytics/item-stats`, `ability-order-stats` (top 400 by matches), `item-permutation-stats` (pairs, top 600); fetched twice: all ranks, and under `top` with `min_average_badge=90` (Phantom+ lobbies). Under `top.styles`: one extra `item-stats` + `ability-order-stats` population per detected build style, fetched with `include_item_ids` / `exclude_item_ids` (see [Build Styles](Build-Styles)) | **generator only** |
 | `validation/<account>-<hero>.json` | for each hero, 5 top players picked from `/v1/analytics/scoreboards/players` (see [Held-out Validation](Held-out-Validation)); `/v1/matches/{id}/metadata` for each player's 20 most recent matchmaking games on the hero | **validation and `scripts/tune.ts` only** |
 | `img/…` | webp images for items, heroes, signature abilities | UI (no network needed) |
 

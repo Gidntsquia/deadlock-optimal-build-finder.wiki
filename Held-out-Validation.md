@@ -34,31 +34,20 @@ Result: 190 sets over 38 heroes, listed in `manifest.json` under `validation_set
   Overlap = F1 of the build's item set vs. the core set (precision × recall harmonic mean).
   Order = fraction of shared-item pairs whose order in the build matches the order of their median buy times.
 * **Panel agreement** = mean of the per-player agreements weighted by each player's selection score.
+* When a hero has more than one build ([Build Styles](Build-Styles)), each player is scored against every
+  build and takes the best; the weighted mean of those is the hero's agreement (`panelAgreementAcrossBuilds`).
+  A rep is never penalised for playing the other established style.
 * **Consensus**: an item is panel consensus when it is core for at least ⌈reps / 2⌉ players (3 of 5). The
   UI badges every tile with how many reps have it as core, lists the consensus items the build is
   missing, and shows the per-player table. `npm run generate <id>` prints the same, plus each player's
   core set. `npm run verify` prints the per-hero agreement and the median.
 
-## Results (2026-09-06, after tuning)
+## Results (2026-09-06, after tuning and build styles)
 
-Median panel agreement across heroes is 70 %, mean 70.7 %. Before tuning (weights from the wiki's
-Judgment Calls history) the median was 64 % and the mean 64.0 %.
-
-| hero | % | hero | % | hero | % |
-|---|---|---|---|---|---|
-| Sinclair | 85 | Calico | 76 | Wraith | 66 |
-| Dynamo | 83 | Infernus | 75 | Silver | 65 |
-| Vyper | 83 | Venator | 75 | McGinnis | 65 |
-| Apollo | 81 | Vindicta | 75 | Bebop | 64 |
-| Pocket | 80 | Holliday | 74 | Haze | 64 |
-| Shiv | 80 | The Doorman | 73 | Seven | 63 |
-| Mina | 79 | Mo & Krill | 71 | Paradox | 63 |
-| Grey Talon | 78 | Abrams | 70 | Ivy | 61 |
-| Victor | 77 | Lady Geist | 70 | Paige | 61 |
-| Graves | 77 | Celeste | 69 | Lash | 58 |
-| Kelvin | 77 | Mirage | 69 | Drifter | 54 |
-| Billy | 68 | Rem | 68 | Warden | 52 |
-| Viscous | 68 | Yamato | 66 | | |
+Median panel agreement across heroes is 74 %, mean 72.7 %. After tuning but before build styles the median
+was 70 % and the mean 70.7 %; before tuning the median was 64 % and the mean 64.0 %. Per-hero numbers and
+the panel split between builds are in [Build Styles](Build-Styles#results-2026-09-06); the lowest heroes are
+Lash 58 %, Paige 61 %, Warden 63 %, Seven 63 % and Haze 64 %.
 
 ## Tuning against the panel
 

@@ -45,6 +45,13 @@
 * One build instead of three archetypes (user request). Neutral stat multipliers were chosen rather than
   picking the best-scoring archetype, so the choice does not depend on the validation score. Infernus
   agreement for the single build is 60 % (the three archetypes were 61/67/63 %).
+* Build styles (2026-09-06, user request after Warden sat at 52 %): a hero gets a second build only when a
+  conditional population (games with one anchor item) is ≥ 5 % of high-rank games, drops ≥ 30 % of the
+  hero's staples below half usage, and raises at least two new items to ≥ 50 %. Thresholds were set by
+  looking at the detected styles for plausibility (Warden spirit at 7 % kept, McGinnis' 21-anchor group
+  capped at 4), not by maximising agreement. Each rep is then scored against the closer build. Mean
+  agreement 70.7 % → 72.7 %, Warden 52 % → 63 %. Pair stats stay unconditional because the API's
+  permutation stats are top-600-capped and are not a co-occurrence measure.
 * Usage floor of 3 % and shrinkage prior: the first draft picked 0–1 %-usage items purely on inflated win
   rates. This was fixed on data-quality grounds (selection bias), before looking at agreement scores.
 * Popularity is relative to the hero's single most-bought item because the API does not return the hero's
