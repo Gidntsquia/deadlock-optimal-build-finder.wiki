@@ -17,7 +17,7 @@ npm run verify:browser  # headless 390×844 check with network blocked (needs a 
 
 ## Layout
 
-`src/generator` (scoring), `src/validation` (held-out report), `src/personal.ts`, `src/components`
+`src/generator` (scoring), `src/validation` (held-out report), `src/components`
 (BuildView, ItemCard bottom sheet), `scripts/` (fetch, CLI, verify). Vite + React 19 + TypeScript, no backend.
 
 ## Visual design

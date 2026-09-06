@@ -29,8 +29,3 @@ Results, single Recommended build, 30 matches each:
 * The UI shows a `core` / `not core` badge on every item, the percentage, and which core items were missed.
   It is a report card for the generator, not an input; no weight was tuned on it.
 
-## Personalization
-
-The user's (account `267836488`) standard-mode history gives median match length and median final net
-worth (on the selected hero when ≥10 games, otherwise overall). Items whose running total exceeds that net
-worth are tagged **stretch**: buy them only if the game runs long.

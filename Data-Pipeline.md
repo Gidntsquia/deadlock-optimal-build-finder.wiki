@@ -8,7 +8,6 @@ Everything is fetched by `npm run fetch-data` (`scripts/fetch-data.mjs`) into `p
 | `heroes.json` | `assets…/v2/heroes`, filtered to `player_selectable && !disabled && !in_development` (38 heroes) | generator, UI |
 | `abilities.json` | `assets…/v2/items/by-type/ability` for active heroes | generator, UI |
 | `analytics/<hero_id>.json` | `/v1/analytics/item-stats`, `ability-order-stats` (top 400 by matches), `item-permutation-stats` (pairs, top 600); fetched twice: all ranks, and under `top` with `min_average_badge=90` (Phantom+ lobbies) | **generator only** |
-| `user/history.json` | `/v1/players/267836488/match-history`, standard mode only | personalization |
 | `zergggy/matches.json`, `zergggy/purchases.json` | match history + `/v1/matches/{id}/metadata` for his 30 most recent Infernus matchmaking games | **validation only** |
 | `img/…` | webp images for items, heroes, signature abilities | UI (no network needed) |
 

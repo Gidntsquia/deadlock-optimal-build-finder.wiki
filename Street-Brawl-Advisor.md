@@ -3,7 +3,7 @@
 Code: `src/brawl/`, CLI: `scripts/brawl-cli.ts`.
 
 Street Brawl is the 4v4 best-of-5 mode with no shop: before each round the game offers three sets of three
-items and you keep one card per set, with one reroll of a set per round. [`docs/street-brawl-plan.md`](https://github.com/Gidntsquia/deadlock-build-optimizer/blob/main/docs/street-brawl-plan.md) has the
+items and you keep one card per set, with one reroll of a set per round. [`docs/street-brawl-plan.md`](../blob/main/docs/street-brawl-plan.md) has the
 full plan. The draft shows **one set at a time** ("choice 1 of 3" … "3 of 3"), so live advice is per set and
 the reroll decision is made with the current set only. There are no per-slot caps in Brawl; the 4-active-item
 cap still applies. Rare cards are one tier higher than the set's normal tier; enhanced cards are the same
@@ -15,7 +15,6 @@ item with better numbers.
 |---|---|
 | `brawl-config.json` | `assets…/v2/generic-data` → `street_brawl`: souls per round (5600 / 7400 / 9400 / 11600 / 14000), 50 s buy phase, one reroll per round, and per round the normal / rare tier of each set plus the weight tables for how many of the nine cards are rare-bumped or enhanced |
 | `analytics/brawl/<hero_id>.json` | `/v1/analytics/item-stats` and `item-permutation-stats` (pairs, top 600) with `game_mode=street_brawl`, plus `vs`: item-stats with `enemy_hero_ids=<id>` for every other hero (the counter term). One all-rank population: the API returns 400 for a badge filter in this mode |
-| `validation/brawl-267836488.json` | the user's own Street Brawl matches (`game_mode` 4) from `/v1/matches/{id}/metadata`: per-match picks with times, round durations, both teams' heroes. **Validation only** |
 
 Match metadata records what was picked and in which round, never the three cards that were offered.
 The 23 tier-5 legendaries exist only in this mode; they are in `items.json` with icons (`shopable: false`,
@@ -64,16 +63,7 @@ score(card) = 1.0 · sqrt(pop)      pop     = matches / matches of the most-pick
 npm run brawl -- --hero 1 --pool                                   # top items per tier, sanity check
 npm run brawl -- --hero 1 --round 2 --owned "Extra Charge,Duration Extender" --enemies "Lash,Seven" \
     --set "Improved Spirit,Enchanter's Emblem,Swift Striker" --set "Superior Duration,Toxic Bullets,Warp Stone+"
-npm run brawl -- --validate [--hero 1]                             # held-out pick percentile
 ```
 
 `+` after a name marks an enhanced card.
 
-## Held-out check (`src/validation/brawl.ts`)
-
-Offers are unrecorded, so agreement with a final item set cannot be measured per decision. Instead, for
-every pick in the user's own brawl matches: where does the picked item rank, by engine score against what
-was held before that round and the actual enemy team, among all items of its tier with brawl data? A random
-picker averages 50 %; a player who always takes the engine's favourite of three random cards averages about
-75 %. Popularity alone is reported next to it as the baseline. Picks are grouped into rounds by 40 s gaps
-between purchase times. The numbers are printed by `npm run verify` and `npm run brawl -- --validate`.
