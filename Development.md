@@ -7,7 +7,8 @@ npm install
 npm run fetch-data      # snapshots everything into public/data/ (≈3 min, ~16 MB, rate-limit aware)
 npm run dev             # http://localhost:5173 – works offline after the fetch
 npm run build           # production build in dist/
-npm run generate [id]   # CLI: print the builds (+ validation for Infernus)
+npm run generate [id]   # CLI: print the build and the panel validation for a hero
+npx tsx scripts/tune.ts # sweep the generator parameters against the panel (a few minutes)
 npm run verify          # acceptance checks that don't need a browser
 npm run brawl -- …      # Street Brawl draft advisor CLI (see "Street Brawl")
 npm run brawl:see -- …  # Street Brawl screen recogniser: fixture test / read a screenshot
@@ -17,8 +18,8 @@ npm run verify:browser  # headless 390×844 check with network blocked (needs a 
 
 ## Layout
 
-`src/generator` (scoring), `src/validation` (held-out report), `src/components`
-(BuildView, ItemCard bottom sheet), `scripts/` (fetch, CLI, verify). Vite + React 19 + TypeScript, no backend.
+`src/generator` (scoring), `src/validation` (panel report), `src/components`
+(BuildView, ItemCard bottom sheet), `scripts/` (fetch, CLI, verify, tune). Vite + React 19 + TypeScript, no backend.
 
 ## Visual design
 

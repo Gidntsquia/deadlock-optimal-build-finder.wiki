@@ -59,9 +59,36 @@
 * Buy order uses average purchase time rather than cost-ascending; that is how the aggregate data describes
   real games. The average time itself is not shown in the UI: it is skewed by outlier late buys and
   reads as a "buy at this minute" instruction, which it is not. Only the resulting order and phase are shown.
-* Slot cap 5 per category (4 base slots + flex), matching current shop rules approximately.
+* Slot cap 8 per category (4 native slots + 4 flex), the most the shop allows of one type. It was 5
+  before the panel tuning; 5 cost about 1 point of mean agreement because heroes such as Sinclair
+  and Dynamo stack one slot type.
 * Standard mode = Unranked + Ranked in the Normal game mode for the held-out players.
 * Items are counted once per match regardless of sells; starter items that get sold later still count.
 * Description text: the assets API embeds inline SVG/HTML; it is stripped to plain text for the card.
   `{s:sign}` prefix tokens render as `+`.
 * Disabled items (78) are kept in the catalog snapshot for completeness but are never recommended.
+* **Panel tuning (2026-09-06).** With a 5-player panel for every hero (190 sets, see
+  [Held-out Validation](Held-out-Validation)) the user asked for the numbers to be set to maximise
+  agreement across all characters. `scripts/tune.ts` ran coordinate descent over every value in `PARAMS`
+  (six passes over fixed grids, keeping any change that raised the mean). Mean agreement 64.0 → 70.7 %,
+  median 64 → 70 %, worst hero (Warden) 49 → 52 %. What changed, in order of effect:
+
+  | parameter | before | after | note |
+  |---|---|---|---|
+  | popularity weight | 1.0 | 2.0 | the single biggest gain (+4 points on its own) |
+  | slot cap | 5 | 8 | lets a build stack one slot type the way some heroes do |
+  | final items / minimum | 14 / 12 | 16 / 14 | F1 rewards recall; 16 is the game's slot count, the sweep wanted 17 and was capped |
+  | win-lift weight | 1.0 | 0.25 | |
+  | eff and kit weights | 0.2 | 0 | the hand-set stat table only hurt |
+  | synergy weight | 0.5 | 0.25 | with pairs needing ≥ 200 matches (was 20) |
+  | active-item bonus | 0.1 | 0.3 | |
+  | shrinkage prior | 5 % | 20 % of the top item's matches | |
+  | usage floor | 3 % | 12 % | |
+  | tier-1 minimum | 3 | 4 | |
+  | upgrade steps | 4 | 6 | |
+
+  In plain terms the build is now "what Phantom+ players buy most on this hero, in the order they buy
+  it", with win rate, synergy and actives as tie-breakers, and the stat table switched off. These
+  numbers are fitted to the panel they are scored on. The landscape is flat near the optimum (several
+  runs with different grids landed between 70.5 and 71.0 % mean with different mixes of the minor
+  weights), so only the popularity weight, slot cap and item count are firm conclusions.
