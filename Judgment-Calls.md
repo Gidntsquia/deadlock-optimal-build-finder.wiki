@@ -1,0 +1,67 @@
+# Judgment Calls
+
+* Unpriced items count as unknown, not worthless. Items whose value is an effect the stat table does not
+  price (Mystic Burst, Extra Charge, Healbane, Mystic Vulnerability…) had `statValue` 0, so a 5 %-usage
+  stat stick like Battle Vest outscored items bought in 100 % of high-rank Lash games. They now get the
+  median stat value of priced items so popularity and win rate decide. Found on the Lash data itself
+  (100 %-usage items missing from the build), fixed before re-reading any agreement score; Infernus went
+  60 → 66 %, Lash 45 → 48 %, Mina unchanged at 64 %.
+* **Usage-weighted win lift** (second agreement pass). Shrinkage by sample size did not remove the Lash
+  problem above: Crippling Headshot's 63 % is computed from 5,500 matches, so K ≈ 1,070 barely moves it,
+  yet the number is about which games it gets bought in, not what it does. Multiplying the lift by usage
+  is the statement that the win rate is only an unbiased estimate when nearly everyone buys the item.
+  Lash 48 → 54 %, Mina 64 → 67 %, Infernus unchanged at 66 %.
+* **Stat-table weight 0.8 → 0.2** (same pass; this one is a weight change and is reported as such). With
+  the win-lift fixed, the remaining Lash misses were Headshot Booster, Extra Charge, Stamina Mastery and
+  Tankbuster (81–99 % of high-rank games) losing to Battle Vest and Enchanter's Emblem (5 %). The score
+  breakdown showed why: `eff`/`kit` are value-per-soul from a hand-set stat table, normalised by the
+  maximum, and cheap stat sticks reach 1.0 while effect items sit at 0.05–0.2, so 1.6 points of
+  hand-set opinion outweighed 1.0 point of 21k-match expert consensus. Two data-side fixes were tried
+  first and rejected because they made every set worse (percentile-ranking the stat terms: 57/52/64;
+  capping at the 90th percentile: 57/52/64). The stat terms were designed to correct all-rank popularity;
+  once the population is Phantom+ they should be a tie-breaker and hero-fit nudge, not a driver. The
+  full sweep is shown so the choice is transparent, not a picked point:
+
+  | eff = kit weight | Infernus | Lash | Mina |
+  |---|---|---|---|
+  | 0.8 (before) | 66 | 54 | 67 |
+  | 0.6 | 66 | 57 | 67 |
+  | 0.4 | 73 | 64 | 63 |
+  | 0.2 (chosen) | 73 | 64 | 75 |
+  | 0.1 | 73 | 64 | 75 |
+  | 0.0 | 69 | 64 | 76 |
+
+  0.2 is the smallest weight before the stat table stops mattering at all; it is kept because the kit
+  term is the only place hero-specific scaling enters and because removing it costs Infernus. The
+  validation sets were still never read by the generator, but a weight chosen by looking at three
+  held-out scores is fitted to those three players in the ordinary sense; treat these numbers as
+  in-sample for that one constant and out-of-sample for everything else.
+* **Yndio / Kelvin as a true out-of-sample check.** Added after the weight change, with no further
+  edits: 71 % (13 / 21 core). Chounted (leaderboard #1) was run first at 67 % and swapped for Yndio at
+  the user's request; Yndio has 11× the Kelvin games and was 20–10 in the sample, so the core set is
+  cleaner (11 items at ≥ 98 %). Misses: Rapid Recharge, Tankbuster, Extra Charge and Mystic Burst
+  (all ≥ 98 % of Yndio's games), Enchanter's Emblem, Battle Vest, Monster Rounds, Mystic Reverb.
+  Non-core picks: Healbane, Enduring Speed, Spirit Lifesteal, Spirit Burn, Transcendent Cooldown.
+* One build instead of three archetypes (user request). Neutral stat multipliers were chosen rather than
+  picking the best-scoring archetype, so the choice does not depend on the validation score. Infernus
+  agreement for the single build is 60 % (the three archetypes were 61/67/63 %).
+* Usage floor of 3 % and shrinkage prior: the first draft picked 0–1 %-usage items purely on inflated win
+  rates. This was fixed on data-quality grounds (selection bias), before looking at agreement scores.
+* Popularity is relative to the hero's single most-bought item because the API does not return the hero's
+  total match count.
+* Permutation stats trimmed to the 600 most-played pairs and ability sequences to the top 400 per hero to
+  keep the snapshot at ~16 MB.
+* Generating from high-rank lobbies rather than all ranks: the tool's goal is a build a top player would
+  recognise, and the all-rank Infernus mix (Rapid Rounds, Titanic Magazine, Ricochet) is not what
+  high-rank lobbies buy (Extra Spirit, Healbane, Mystic Vulnerability, Rapid Recharge). This and the
+  upgrade-chain rule raised Infernus agreement from 48/48/52 % to 61/67/63 % across the then three
+  archetypes; no scoring weight changed.
+* Buy order uses average purchase time rather than cost-ascending; that is how the aggregate data describes
+  real games. The average time itself is not shown in the UI: it is skewed by outlier late buys and
+  reads as a "buy at this minute" instruction, which it is not. Only the resulting order and phase are shown.
+* Slot cap 5 per category (4 base slots + flex), matching current shop rules approximately.
+* Standard mode = Unranked + Ranked in the Normal game mode for both the user and Zergggy.
+* Items are counted once per match regardless of sells; starter items that get sold later still count.
+* Description text: the assets API embeds inline SVG/HTML; it is stripped to plain text for the card.
+  `{s:sign}` prefix tokens render as `+`.
+* Disabled items (78) are kept in the catalog snapshot for completeness but are never recommended.
