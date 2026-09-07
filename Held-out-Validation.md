@@ -41,13 +41,54 @@ Result: 190 sets over 38 heroes, listed in `manifest.json` under `validation_set
   UI badges every tile with how many reps have it as core, lists the consensus items the build is
   missing, and shows the per-player table. `npm run generate <id>` prints the same, plus each player's
   core set. `npm run verify` prints the per-hero agreement and the median.
+* **Consensus agreement** (`consensusAgreement`): the same 0.7 × F1 + 0.3 × order, but against one core set
+  for the whole panel — the items that are core for at least 2 reps, with the median of their median buy
+  times. It removes single-player noise: an item only one rep buys lowers that rep's agreement with every
+  possible build and says nothing about the generator. `npm run verify` prints it next to the per-rep number.
 
-## Results (2026-09-06, after tuning and build styles)
+## Results (2026-09-07, after tuning and build styles)
 
-Median panel agreement across heroes is 74 %, mean 72.7 %. After tuning but before build styles the median
-was 70 % and the mean 70.7 %; before tuning the median was 64 % and the mean 64.0 %. Per-hero numbers and
-the panel split between builds are in [Build Styles](Build-Styles#results-2026-09-06); the lowest heroes are
-Lash 58 %, Paige 61 %, Warden 63 %, Seven 63 % and Haze 64 %.
+| Metric | Mean | Median | Lowest |
+| --- | --- | --- | --- |
+| Per-rep panel agreement (generator) | 73.1 % | 74 % | Lash 62 %, Silver 63 %, Seven 63 %, Haze 64 %, Warden 64 % |
+| Per-rep panel agreement, **ceiling** (see below) | 75.7 % | 76 % | 62 % |
+| Consensus agreement (generator) | 81.4 % | 82 % | Lash 65 %, Warden 69 %, Celeste 74 % |
+| Consensus agreement, **ceiling** | 84.3 % | 83 % | 71 % |
+
+History of the per-rep number: before tuning the median was 64 % (mean 64.0 %); after tuning 70 % (70.7 %);
+after build styles 74 % (72.7 %); after the retune on the per-style builds 74 % (73.1 %). Per-hero numbers
+and the panel split between builds are in [Build Styles](Build-Styles#results-2026-09-06).
+
+## The ceiling
+
+`npx tsx scripts/ceiling.ts` scores an *oracle* build for every hero: the items that are core for the most
+reps (weighted by selection score), 16 of them, ordered by the reps' own median buy times. It has read the
+answer key, so no generator can beat it without seeing the panel. It reaches a mean of only **75.7 %** on
+the per-rep metric (77.4 % with 20 items), against the generator's 73.1 %.
+
+The gap between 75.7 % and 100 % is the reps disagreeing with each other: one build cannot match five
+players whose core sets differ, and a rep's core set is itself noisy at the 30 % threshold (a mean of 19.6
+core items per rep). The gap between the generator and the oracle, 2.6 points, is all a better generator
+could gain on this panel, and it would be a fit to the same panel. Two findings that follow:
+
+* Where the score goes: precision 0.65, recall 0.71 (F1 0.68), order 0.87. Builds average 21.5 entries
+  (16 finals plus upgrade steps) against 19.6 core items, so adding items trades precision for recall
+  one for one — more items (16 → 24) and looser slot caps both lower the mean.
+* The buy order is at its practical ceiling. The aggregate average buy time beats every other key tried
+  (relative time, all-rank time, cost, tier, sell-time blends), and the remaining discordance is
+  per-player (one rep buying Titanic Magazine at 30 min against a 14-min average).
+
+A look at the four lowest heroes (2026-09-07) confirms it. Silver, Seven and Haze are panel disagreement:
+pairwise Jaccard between reps' core sets of 0.13–0.44 and oracle scores of 68–71 %, with one high-weight rep
+each on a build too small to be a style (Silver's rank-1 rep: Kinetic Dash, 158 games, 4 % share). Lash is the
+one real defect: all five reps play spirit Lash (Spirit Burn is core for 5/5 at 13 % population usage) but
+the 13.5 %-share style fails `minDisplacement` (0.228 vs 0.3) in `scripts/styles.mjs`, so the build is gun
+Lash. With the style injected by hand Lash goes 62 → 80 % and the mean +0.45; lowering the threshold to 0.2
+needs a full re-fetch (~1,900 conditional calls) to check for spurious styles on other heroes.
+
+So treat 73 % as "near the top of what this panel can measure", not "27 % wrong". The consensus metric
+has more room (81.4 % against an 84.3 % ceiling, or 90.8 % with a 20-item oracle) because it removes the
+single-player noise; a bigger panel would raise both numbers.
 
 ## Tuning against the panel
 

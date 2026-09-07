@@ -99,3 +99,14 @@
   numbers are fitted to the panel they are scored on. The landscape is flat near the optimum (several
   runs with different grids landed between 70.5 and 71.0 % mean with different mixes of the minor
   weights), so only the popularity weight, slot cap and item count are firm conclusions.
+* **Rejected on 2026-09-07: everything beyond the per-hero popularity.** With the weights at their
+  optimum (a simulated-annealing search from several restarts finds nothing coordinate descent missed),
+  the misses are a small set of cross-hero late-game items (Extra Spirit, Improved Spirit, Superior
+  Cooldown, Healbane…, tier-4 items are 53 % missed against 20 % for tier 1), which suggested new signals.
+  Each was wired in and swept, and each lost: a cross-hero popularity term (mean 73.1 → 72.0–73.0 %, worst
+  hero 62 → 59 %; the joint optimum with the hero popularity weight puts it at 0), a tier bias (73.1 →
+  57.5 % at the smallest weight), more items or looser slot caps (73.1 → 71.5–72.9 %), a co-occurrence
+  term from the pair counts (72.2–72.9 % everywhere), and every alternative buy-order key. The reason is
+  in [Held-out Validation](Held-out-Validation#the-ceiling): an oracle built from the panel itself only
+  reaches 75.7 %, so the metric, not the generator, is the limit. Two things were kept from the work: the
+  ceiling script and the consensus metric, which read the same builds as 81.4 % against an 84.3 % ceiling.

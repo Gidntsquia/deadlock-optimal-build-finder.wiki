@@ -9,6 +9,7 @@ npm run dev             # http://localhost:5173 – works offline after the fetc
 npm run build           # production build in dist/
 npm run generate [id]   # CLI: print the build and the panel validation for a hero
 npx tsx scripts/tune.ts # sweep the generator parameters against the panel (a few minutes)
+npx tsx scripts/ceiling.ts # the best any build could score on this panel (oracle from the panel's own core sets)
 npm run verify          # acceptance checks that don't need a browser
 npm run brawl -- …      # Street Brawl draft advisor CLI (see "Street Brawl")
 npm run brawl:see -- …  # Street Brawl screen recogniser: fixture test / read a screenshot
