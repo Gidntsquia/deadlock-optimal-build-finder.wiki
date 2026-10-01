@@ -57,5 +57,12 @@ score(i) = 2.0  · sqrt(pop)           pop     = matches_i / matches of the hero
 ## Ability order
 
 From `ability-order-stats`: sequences restricted to the hero's 4 signature abilities, scored by
-`shrunkWR × ln(1 + matches)`; the top sequence is used . Each entry is decoded as
+`shrunkWR × ln(1 + matches)`; the top sequence is used. Each entry is decoded as
 `unlock` (first appearance) then `T1/T2/T3` upgrade tiers. Names and icons come from the abilities asset.
+
+If the build has a passive item that adds ability charges (Extra Charge, Rapid Recharge, Omnicharge
+Signet), the sequences come from only the high-rank games where that item was bought (the first such item
+in buy order with a sequence of 200+ matches; a style's own games first, then the whole high-rank
+population). Those players level the charged abilities much earlier: on Infernus, 99% of Extra Charge
+buyers max Flame Dash by their 8th point, against 65% of all games by their 15th. The fetch stores these as
+`item_ability_order_stats` (`npm run fetch-data -- --charge-orders-only` refreshes just them).
